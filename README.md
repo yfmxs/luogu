@@ -1,9 +1,9 @@
 # Luogu 算法题解 · 蓝桥杯 B 组备赛
 
-> 73 道洛谷题解，全部 AC，全部可独立编译。
+> 74 道洛谷题解，全部 AC，全部可独立编译。
 
 ![C++](https://img.shields.io/badge/C%2B%2B-11-blue)
-![Solved](https://img.shields.io/badge/AC-73-brightgreen)
+![Solved](https://img.shields.io/badge/AC-74-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 
 ---
@@ -62,7 +62,7 @@
 ├── 09-树/                 1 题    树的直径
 ├── 10-递归与搜索/        13 题    递归、DFS、回溯、全排列
 ├── 11-状压DP/            1 题    状态压缩
-├── 12-贪心/              1 题    排序 + 贪心
+├── 12-贪心/              2 题    排序 + 贪心、双指针交替
 └── docs/                         学习路线
 ```
 
@@ -390,6 +390,7 @@ for (int mask = 0; mask < (1<<n); mask++)        // 枚举集合
 |---|---|---|
 | P1223 | 排队接水 | 排序 + 贪心（SJF） |
 
+| P4995 | 跳跳！ | 双指针交替取极值 |
 **贪心的判断依据**
 
 ```
