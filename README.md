@@ -1,9 +1,9 @@
 # Luogu 算法题解 · 蓝桥杯 B 组备赛
 
-> 71 道洛谷题解，全部 AC，全部可独立编译。
+> 72 道洛谷题解，全部 AC，全部可独立编译。
 
 ![C++](https://img.shields.io/badge/C%2B%2B-11-blue)
-![Solved](https://img.shields.io/badge/AC-71-brightgreen)
+![Solved](https://img.shields.io/badge/AC-72-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 
 ---
@@ -61,6 +61,7 @@
 ├── 08-线段树/             2 题    区间加+和、区间最值
 ├── 09-树/                 1 题    树的直径
 ├── 10-递归与搜索/        13 题    递归、DFS、回溯、全排列
+├── 11-状压DP/            1 题    状态压缩
 └── docs/                         学习路线
 ```
 
@@ -346,6 +347,38 @@ void dfs(int step, int sum){
     dfs(step + 1, sum);               // 不选
     dfs(step + 1, sum + a[step]);     // 选
 }
+```
+
+---
+
+### 11-状压DP（1）
+
+| 题号 | 题目 | 算法 |
+|---|---|---|
+| P1433 | 吃奶酪 | 状压 DP |
+
+**状态设计**
+
+```cpp
+f[mask][i] = 吃过集合 mask，最后停在 i 的最短总距离
+
+for (int mask = 0; mask < (1<<n); mask++)        // 枚举集合
+    for (int i = 0; i < n; i++){                 // 枚举"现在在哪"
+        if (f[mask][i] > 1e17) continue;
+        for (int j = 0; j < n; j++){             // 枚举下一步
+            if (mask & (1<<j)) continue;         // 已选过
+            f[mask|(1<<j)][j] = min(f[mask|(1<<j)][j],
+                                    f[mask][i] + d[i][j]);
+        }
+    }
+```
+
+**认出状压题的三个信号**
+
+```
+① n ≤ 20
+② 「每个元素选或不选」
+③ 「要记录选了哪些」
 ```
 
 ---
